@@ -1,0 +1,200 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Aya & Ayy — Mini Animation</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#0b1120;--card:#0f1720;--muted:#9fb0c0;--accent:#7cc1ff;--accent2:#b78bff;--text:#eaf6ff}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#071024 0%, #0b1120 60%);font-family:Inter,system-ui,Arial;color:var(--text);}
+  .stage{width:min(980px,96vw);height:560px;background:linear-gradient(180deg,rgba(255,255,255,.02),transparent);border-radius:16px;padding:20px;box-shadow:0 20px 60px rgba(2,6,23,.6);position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.03)}/* background window */ .bg-window{position:absolute;inset:0;background:linear-gradient(180deg, rgba(124,106,255,.04), rgba(124,206,255,.02));filter:blur(20px) saturate(.9);opacity:.35}
+
+header{display:flex;align-items:center;gap:12px} .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:0 6px 18px rgba(120,120,200,.15)} h1{font-size:18px;margin:0} p.sub{font-size:13px;color:var(--muted);margin:0}
+
+.scene{display:flex;gap:20px;align-items:flex-end;height:420px;padding-top:12px;position:relative}
+
+/* characters */ .char{width:300px;flex:0 0 300px;display:flex;justify-content:center} .aya, .ayy{width:220px;height:360px;display:flex;flex-direction:column;align-items:center;transform:translateY(20px);opacity:0} .aya svg, .ayy svg{width:200px;height:auto;}
+
+/* animation in */ .aya.enter{animation:slideInLeft .7s cubic-bezier(.2,.9,.2,1) forwards} .ayy.enter{animation:slideInRight .7s cubic-bezier(.2,.9,.2,1) forwards} @keyframes slideInLeft{to{transform:none;opacity:1}} @keyframes slideInRight{to{transform:none;opacity:1}}
+
+/* speech bubbles */ .speech-box{position:absolute;max-width:56%;background:linear-gradient(180deg,#061827, #082a3a);border-radius:14px;padding:14px 16px;color:var(--text);box-shadow:0 12px 40px rgba(2,6,23,.6);border:1px solid rgba(255,255,255,.03)} .speech.aya{left:40px;top:40px} .speech.ayy{right:40px;bottom:40px} .who{font-weight:700;color:var(--accent);margin-bottom:6px} .bubble-text{line-height:1.6;min-height:48px}
+
+/* small bobbing */ .aya .svg-wrap, .ayy .svg-wrap{animation:bob 3s ease-in-out infinite} @keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+
+/* controls */ .controls{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;display:flex;gap:8px} button{background:linear-gradient(90deg,var(--accent),var(--accent2));border:none;color:#06202b;padding:8px 12px;border-radius:10px;font-weight:700;cursor:pointer} .muted-btn{background:transparent;border:1px solid rgba(255,255,255,.04);color:var(--muted)}
+
+/* typing cursor */ .cursor{display:inline-block;width:8px;height:12px;background:var(--text);margin-left:6px;vertical-align:middle;animation:blink 1s steps(2) infinite} @keyframes blink{50%{opacity:0}}
+
+/* responsive */ @media (max-width:880px){.scene{flex-direction:column-reverse;align-items:center}.char{flex:0 0 auto}.speech.aya{left:16px;right:16px;top:18px}.speech.ayy{left:16px;right:16px;bottom:18px}} </style>
+
+</head>
+<body>
+  <div class="stage" role="application">
+    <div class="bg-window"></div>
+    <header>
+      <div class="logo" aria-hidden></div>
+      <div>
+        <h1>Aya & Ayy — Mini Animation</h1>
+        <p class="sub">Slide-in characters + speech bubbles • Klik "Play" untuk mulai</p>
+      </div>
+    </header><div class="scene" aria-hidden>
+  <div class="char">
+    <div class="aya" id="aya">
+      <div class="svg-wrap">
+        <!-- Aya SVG (female stylized portrait) -->
+        <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" aria-label="Aya">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
+              <stop offset="1" stop-color="#b8f" stop-opacity=".08"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="200" height="320" rx="16" fill="none"/>
+          <!-- hair -->
+          <path d="M40 90 C40 40,160 40,160 90 C160 200,40 200,40 90 Z" fill="#0b0b0b"/>
+          <!-- face -->
+          <ellipse cx="100" cy="140" rx="48" ry="60" fill="#ffeedd"/>
+          <!-- eyes -->
+          <ellipse cx="82" cy="135" rx="8" ry="10" fill="#2c5f9b"/>
+          <ellipse cx="118" cy="135" rx="8" ry="10" fill="#2c5f9b"/>
+          <!-- mouth -->
+          <path d="M88 168 q12 10 24 0" stroke="#b04a6a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- cardigan -->
+          <path d="M50 180 q50 70 100 0 v80 h-100 z" fill="#e7dfe8"/>
+          <!-- highlight -->
+          <rect x="0" y="0" width="200" height="320" rx="16" fill="url(#g1)" opacity=".06"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div style="flex:1"></div>
+
+  <div class="char">
+    <div class="ayy" id="ayy">
+      <div class="svg-wrap">
+        <!-- Ayy SVG (male stylized portrait) -->
+        <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg" aria-label="Ayy">
+          <ellipse cx="100" cy="140" rx="48" ry="60" fill="#fff8e6"/>
+          <path d="M36 92 C60 40,140 40,164 92 C164 200,36 200,36 92 Z" fill="#0b0b0b"/>
+          <ellipse cx="82" cy="135" rx="7" ry="9" fill="#2b2b2b"/>
+          <ellipse cx="118" cy="135" rx="7" ry="9" fill="#2b2b2b"/>
+          <path d="M84 168 q12 8 24 0" stroke="#8b3b3b" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <rect x="40" y="180" width="120" height="80" rx="10" fill="#2e3946"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="speech speech-aya" id="speechAya" aria-live="polite">
+  <div class="who">Aya</div>
+  <div class="bubble-text" id="textAya">Buku-buku ini kayak manusia. Tebel, tipis, warna-warni—tapi semuanya punya cerita.<span class="cursor" id="c1"></span></div>
+</div>
+
+<div class="speech speech-ayy" id="speechAyy" style="display:none;" aria-live="polite">
+  <div class="who">Ayy</div>
+  <div class="bubble-text" id="textAyy">Kayak kamu juga punya cerita, tapi nggak semua orang bisa baca, ya?<span class="cursor" id="c2"></span></div>
+</div>
+
+<div class="controls">
+  <button id="playBtn">Play ▶</button>
+  <button id="skipBtn" class="muted-btn">Skip</button>
+  <button id="resetBtn" class="muted-btn">Reset</button>
+</div>
+
+  </div><script>
+  const aya = document.getElementById('aya');
+  const ayy = document.getElementById('ayy');
+  const speechAya = document.getElementById('speechAya');
+  const speechAyy = document.getElementById('speechAyy');
+  const textAya = document.getElementById('textAya');
+  const textAyy = document.getElementById('textAyy');
+
+  // Scenes to animate (you can add more)
+  const SCENES = [
+    {who:'aya', text:'Buku-buku ini kayak manusia. Tebel, tipis, warna-warni—tapi semuanya punya cerita.'},
+    {who:'ayy', text:'Kayak kamu juga punya cerita, tapi nggak semua orang bisa baca, ya?'},
+    {who:'narr', text:'Aya tertegun. Ada rapuh yang manis di balik senyumnya.'},
+    {who:'aya', text:'Sebelum ketemu kamu, aku jarang merasa benar-benar dihargai.'},
+    {who:'ayy', text:'Buat aku, kamu lebih dari spesial.'}
+  ];
+
+  let iScene = 0;
+  let typingTimer = null;
+  let isPlaying = false;
+
+  function reset(){
+    iScene = 0; isPlaying=false;
+    aya.classList.remove('enter'); ayy.classList.remove('enter');
+    speechAya.style.display='none'; speechAyy.style.display='none';
+    textAya.innerHTML = '<span class="cursor" id="c1"></span>';
+    textAyy.innerHTML = '<span class="cursor" id="c2"></span>';
+    document.getElementById('playBtn').textContent='Play ▶';
+  }
+
+  function start(){
+    if(isPlaying) return; isPlaying=true; document.getElementById('playBtn').textContent='Playing...';
+    aya.classList.add('enter'); ayy.classList.add('enter');
+    nextScene();
+  }
+
+  function skip(){
+    clearInterval(typingTimer);
+    // reveal whole scene immediately
+    if(iScene<=SCENES.length){
+      const s = SCENES[iScene];
+      if(!s) return;
+      if(s.who==='aya'){ showAyaText(s.text); } else if(s.who==='ayy'){ showAyyText(s.text);} else { showNarr(s.text);} 
+      iScene++;
+    }
+  }
+
+  function nextScene(){
+    if(iScene >= SCENES.length){ document.getElementById('playBtn').textContent='Selesai'; isPlaying=false; return; }
+    const s = SCENES[iScene++];
+    if(s.who==='aya'){
+      speechAyy.style.display='none';
+      speechAya.style.display='block';
+      typeWriter(textAya, s.text, ()=>{ setTimeout(nextScene, 800); });
+    } else if(s.who==='ayy'){
+      speechAya.style.display='none';
+      speechAyy.style.display='block';
+      typeWriter(textAyy, s.text, ()=>{ setTimeout(nextScene, 900); });
+    } else if(s.who==='narr'){
+      // small narration overlay
+      const tmp = document.createElement('div');
+      tmp.style.position='absolute'; tmp.style.left='50%'; tmp.style.top='48%'; tmp.style.transform='translate(-50%,-50%)';
+      tmp.style.background='rgba(2,6,23,.6)'; tmp.style.padding='12px 16px'; tmp.style.borderRadius='12px'; tmp.style.border='1px solid rgba(255,255,255,.04)'; tmp.style.color='var(--text)';
+      tmp.textContent = s.text;
+      document.querySelector('.stage').appendChild(tmp);
+      setTimeout(()=>{ tmp.remove(); nextScene(); }, 1200);
+    }
+  }
+
+  function typeWriter(targetEl, text, cb){
+    targetEl.innerHTML='';
+    const cursor = document.createElement('span'); cursor.className='cursor';
+    targetEl.appendChild(cursor);
+    let i=0; clearInterval(typingTimer);
+    typingTimer = setInterval(()=>{
+      if(i>=text.length){ clearInterval(typingTimer); cursor.remove(); cb&&cb(); return; }
+      cursor.insertAdjacentText('beforebegin', text[i++]);
+    }, 24);
+  }
+
+  function showAyaText(txt){ speechAya.style.display='block'; textAya.textContent = txt; }
+  function showAyyText(txt){ speechAyy.style.display='block'; textAyy.textContent = txt; }
+  function showNarr(txt){ const tmp = document.createElement('div'); tmp.style.position='absolute'; tmp.style.left='50%'; tmp.style.top='48%'; tmp.style.transform='translate(-50%,-50%)'; tmp.style.background='rgba(2,6,23,.6)'; tmp.style.padding='12px 16px'; tmp.style.borderRadius='12px'; tmp.style.color='var(--text)'; tmp.textContent = txt; document.querySelector('.stage').appendChild(tmp); setTimeout(()=>tmp.remove(),1000); }
+
+  document.getElementById('playBtn').addEventListener('click', start);
+  document.getElementById('skipBtn').addEventListener('click', ()=>{ clearInterval(typingTimer); iScene = Math.min(SCENES.length-1, iScene); nextScene(); });
+  document.getElementById('resetBtn').addEventListener('click', reset);
+
+  // initialize small delay so characters slide in after load
+  setTimeout(()=>{ aya.classList.add('enter'); ayy.classList.add('enter'); }, 220);
+</script></body>
+</html>
